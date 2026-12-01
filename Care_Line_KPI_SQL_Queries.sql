@@ -37,3 +37,29 @@ GROUP BY d.MonthNo ORDER BY d.MonthNo;
 SELECT p.Product, ROUND(SUM(o.Sales_USD),0) AS Delivered
 FROM FactKuwaitOrders o JOIN DimProduct p ON p.ProductID=o.ProductID
 WHERE o.Status='Delivered' GROUP BY p.Product ORDER BY Delivered DESC;
+
+-- Q7 Month-on-month change in Kuwait delivered sales (window function: LAG)
+WITH m AS (SELECT d.MonthNo, SUM(o.Sales_USD) AS Delivered
+           FROM FactKuwaitOrders o JOIN DimDate d ON d.Date=o.Date
+           WHERE o.Status='Delivered' GROUP BY d.MonthNo)
+SELECT MonthNo, ROUND(Delivered,0) AS Delivered,
+       ROUND(Delivered - LAG(Delivered) OVER (ORDER BY MonthNo),0) AS ChangeVsPrevMonth,
+       ROUND(100.0*(Delivered - LAG(Delivered) OVER (ORDER BY MonthNo))
+             / LAG(Delivered) OVER (ORDER BY MonthNo),1) AS ChangePct
+FROM m WHERE MonthNo<=10 ORDER BY MonthNo;
+-- Q8 Agent ranking by conversions within each country and month (window function: RANK)
+WITH a AS (SELECT f.Country, d.MonthNo, f.Agent, SUM(f.Conversions) AS Conversions
+           FROM FactDailyCalls f JOIN DimDate d ON d.Date=f.Date
+           GROUP BY f.Country, d.MonthNo, f.Agent)
+SELECT Country, MonthNo, Agent, Conversions,
+       RANK() OVER (PARTITION BY Country, MonthNo ORDER BY Conversions DESC) AS RankInCountry
+FROM a WHERE MonthNo<=3 ORDER BY Country, MonthNo, RankInCountry;
+
+-- Q9 Conversion and retention achievement by month, UAE and Iraq combined (reproduces the page 1 chart)
+SELECT d.MonthNo,
+       ROUND(100.0*SUM(f.Conversions)/(SELECT SUM(t.Target) FROM FactTargets t
+             WHERE t.KPI='Conversion' AND t.MonthNo=d.MonthNo),1) AS ConversionAchievementPct,
+       ROUND(100.0*SUM(f.Retentions)/(SELECT SUM(t.Target) FROM FactTargets t
+             WHERE t.KPI='Retention' AND t.MonthNo=d.MonthNo),1) AS RetentionAchievementPct
+FROM FactDailyCalls f JOIN DimDate d ON d.Date=f.Date
+GROUP BY d.MonthNo ORDER BY d.MonthNo;
