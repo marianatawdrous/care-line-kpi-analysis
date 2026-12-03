@@ -19,7 +19,7 @@ A PDF version is in [`Care_Line_KPI_Dashboard.pdf`](Care_Line_KPI_Dashboard.pdf)
 
 ## Business questions answered
 1. How is each country performing against its monthly targets (conversion, retention, sales)?
-2. In which months did Iraq fall furthest short, and did line outages play a part?
+2. In which months did Iraq fall furthest short, and did line issues play a part?
 3. How do Kuwait's delivered sales and cancellations move over the year, and which products drive sales?
 
 ## Key findings and next steps (synthetic data, January to October 2026)
@@ -28,7 +28,7 @@ Each dashboard page ends with a short finding and a next step. The table below c
 | Finding | Evidence | Next step shown on the dashboard |
 |---|---|---|
 | No market reached its target | UAE conversion 90.0% and retention 88.2%; Iraq 87.0% and 85.1%; Kuwait sales 89.4%. Iraq retention is furthest below target. | Review Iraq retention first and check the target is realistic |
-| Iraq's weakest conversion months coincide with line problems | Lowest in June (74.7%) and January (74.8%); June had 6 line-issue days and January 5. May also had 5. | Investigate line reliability and measure the conversions lost on outage days |
+| Iraq's weakest conversion months coincide with line problems | Lowest in June (74.7%) and January (74.8%); June had 6 line-issue days and January 5. May also had 5. | Investigate line reliability and measure the conversions lost on line-issue days |
 | Kuwait sales swing around a rising target | April lowest at 71.9% of target; May 114.7% and August 103.4% above it | Find what drove May and August |
 | Cancellations spike in some months | 8.7% overall; March peaked at 15.4% and August was lowest at 1.8% | Record cancellation reasons |
 | Two products drive nearly half of Kuwait sales | Paediatric powder 900g and Diabetes-care liquid 200ml: about 47% of delivered sales | Check stock availability of these two products |
@@ -63,7 +63,7 @@ Achievement %, variance, delivered sales, cancellation rate and line-issue days.
 - The dataset is small (520 daily call records and 517 orders) and generated, so findings illustrate the method rather than real performance.
 - Actuals run to 31 October 2026, so the report filters out November and December targets.
 - Kuwait targets exist only at monthly country level, so sales achievement % is not split by product or agent.
-- No cancellation reasons or outage causes are included, so those findings are descriptive only.
+- No cancellation reasons or line-issue causes are included, so those findings are descriptive only.
 
 ## Tools
 Power BI Desktop, DAX, SQL, Excel (as the source data file).
